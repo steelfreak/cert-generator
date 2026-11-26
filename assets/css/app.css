@@ -1,0 +1,49 @@
+:root {
+  --cert-surface: #ffffff;
+  --cert-border: #dee2e6;
+  --cert-accent: #0d6efd;
+  --cert-muted: #6c757d;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1f2937;
+}
+
+.card {
+  border-color: var(--cert-border);
+  border-radius: 0.5rem;
+}
+
+.cert-preview-frame {
+  background-color: var(--cert-surface);
+  border: 1px solid var(--cert-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(15, 23, 42, 0.06);
+}
+
+.cert-preview-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+.cert-id-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  background-color: #f8f9fa;
+  border: 1px solid var(--cert-border);
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.25rem;
+}
+
+.table th {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #495057;
+}

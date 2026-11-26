@@ -1,0 +1,21 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to internal directories
+    RewriteRule ^(config|includes|database)(/|$) - [F,L,NC]
+
+    # Allow event background images in storage/backgrounds/, block storage/certs/ and other storage paths
+    RewriteRule ^storage/(?!backgrounds/) - [F,L,NC]
+
+    # Clean verification URL: /verify/CERT-ID -> verify.php?cert=CERT-ID
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^verify/([A-Za-z0-9_-]+)/?$ verify.php?cert=$1 [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

@@ -1,0 +1,46 @@
+cert-generator/
+├── .htaccess
+├── index.php
+├── claim.php
+├── download.php
+├── verify.php
+├── config/
+│   ├── db.php
+│   ├── mail.php
+│   └── app.php
+├── includes/
+│   ├── auth_guard.php
+│   ├── csrf.php
+│   ├── header.php
+│   ├── footer.php
+│   └── cert_renderer.php
+├── auth/
+│   ├── register.php
+│   ├── verify_email.php
+│   ├── login.php
+│   ├── logout.php
+│   ├── forgot_password.php
+│   └── reset_password.php
+├── admin/
+│   ├── dashboard.php
+│   ├── events.php
+│   ├── event_form.php
+│   ├── canvas_builder.php
+│   ├── save_canvas.php
+│   └── profiles.php
+├── assets/
+│   ├── css/
+│   │   ├── app.css
+│   │   └── builder.css
+│   ├── js/
+│   │   ├── canvas_builder.js
+│   │   └── claim_form.js
+│   └── fonts/
+│       ├── DejaVuSans.ttf
+│       ├── DejaVuSans-Bold.ttf
+│       └── PlayfairDisplay-Bold.ttf
+├── storage/
+│   ├── backgrounds/
+│   └── certs/
+└── database/
+    └── schema.sql

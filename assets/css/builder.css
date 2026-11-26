@@ -1,0 +1,101 @@
+.builder-stage-wrap {
+  background-color: #e9ecef;
+  background-image:
+    linear-gradient(45deg, #dee2e6 25%, transparent 25%),
+    linear-gradient(-45deg, #dee2e6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #dee2e6 75%),
+    linear-gradient(-45deg, transparent 75%, #dee2e6 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+#certCanvasStage {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #adb5bd;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(15, 23, 42, 0.14);
+  user-select: none;
+  touch-action: none;
+}
+
+/* Center reference guides for visual alignment */
+#certCanvasStage::before,
+#certCanvasStage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#certCanvasStage::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed rgba(13, 110, 253, 0.22);
+}
+
+#certCanvasStage::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed rgba(13, 110, 253, 0.22);
+}
+
+#certCanvasBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cert-draggable {
+  position: absolute;
+  z-index: 3;
+  padding: 0.2rem 0.5rem;
+  border: 1px dashed rgba(13, 110, 253, 0.65);
+  border-radius: 0.25rem;
+  background-color: rgba(255, 255, 255, 0.78);
+  cursor: grab;
+  white-space: nowrap;
+  line-height: 1.25;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.cert-draggable:hover {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.18);
+}
+
+.cert-draggable.is-selected {
+  border: 2px solid #0d6efd;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.28);
+  z-index: 4;
+}
+
+.cert-draggable.is-dragging {
+  cursor: grabbing;
+  opacity: 0.92;
+  z-index: 5;
+}
+
+.field-tag-badge {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.2rem;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
