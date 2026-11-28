@@ -220,6 +220,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <?php if ($issuedCert !== null): ?>
+        <?php $certQuery = urlencode((string) $issuedCert['cert_id']); ?>
         <div class="row justify-content-center">
             <div class="col-lg-9">
                 <div class="card shadow-sm">
@@ -235,9 +236,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                              class="img-fluid border rounded mb-4">
 
                         <div class="d-flex flex-wrap justify-content-center gap-2">
-                            <a href="download.php?cert=<?= urlencode($issuedCert['cert_id']) ?>" class="btn btn-success">
-                                Download Certificate
-                            </a>
+                            <div class="btn-group">
+                                <button type="button"
+                                        class="btn btn-success dropdown-toggle"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    Download Certificate
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li>
+                                        <a class="dropdown-item" href="download.php?cert=<?= $certQuery ?>&amp;format=pdf">
+                                            Download as PDF
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="download.php?cert=<?= $certQuery ?>&amp;format=png">
+                                            Download as PNG
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="download.php?cert=<?= $certQuery ?>&amp;format=jpg">
+                                            Download as JPG
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
                             <a href="<?= htmlspecialchars($linkedinShareUrl, ENT_QUOTES, 'UTF-8') ?>"
                                target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                                 Share to LinkedIn
@@ -253,5 +276,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
     <?php endif; ?>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
